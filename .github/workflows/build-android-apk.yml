@@ -99,10 +99,12 @@ jobs:
         run: |
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK_DIR"
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
-            --sdk_root="$SDK_DIR" --licenses >/dev/null || true
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
-            --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          if [ ! -x "$SDK_DIR/tools/bin/sdkmanager" ]; then
+            rm -rf "$SDK_DIR/tools"
+            cp -r /usr/local/lib/android/sdk/cmdline-tools/latest "$SDK_DIR/tools"
+          fi
+          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" --licenses >/dev/null || true
+          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build Android Debug APK
         run: buildozer -v android debug
