@@ -91,9 +91,18 @@ jobs:
           path: |
             smartspend_ai/.buildozer
             ~/.buildozer
-          key: ${{ runner.os }}-buildozer-${{ hashFiles('smartspend_ai/buildozer.spec') }}
+          key: ${{ runner.os }}-buildozer-v2-${{ hashFiles('smartspend_ai/buildozer.spec') }}
           restore-keys: |
-            ${{ runner.os }}-buildozer-
+            ${{ runner.os }}-buildozer-v2-
+
+      - name: Pre-install stable Android SDK Build-Tools (34.0.0)
+        run: |
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DIR"
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
+            --sdk_root="$SDK_DIR" --licenses >/dev/null || true
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
+            --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build Android Debug APK
         run: buildozer -v android debug
