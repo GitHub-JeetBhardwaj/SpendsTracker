@@ -107,7 +107,10 @@ jobs:
           yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build Android Debug APK
-        run: buildozer -v android debug
+        run: |
+          echo "numpy==2.3.0" > /tmp/p4a-pip-constraints.txt
+          export PIP_CONSTRAINT=/tmp/p4a-pip-constraints.txt
+          buildozer -v android debug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
