@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.kivy_home/
+.mpl_config/
+.buildozer/
+bin/
+data/
+exports/
+*.db
+*.log

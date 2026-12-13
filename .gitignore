@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.kivy_home/
+.mpl_config/
+.buildozer/
+smartspend_ai/.buildozer/
+smartspend_ai/bin/
+smartspend_ai/data/
+smartspend_ai/exports/
+*.db
+*.log

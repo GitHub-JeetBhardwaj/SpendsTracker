@@ -1,0 +1,1 @@
+"""SmartSpend AI application package."""
