@@ -24,7 +24,7 @@ version = 1.0.0
 # (list) Application requirements
 # Note: sqlite3 is included in Python standard library / p4a recipe.
 # Pandas & Matplotlib require numpy + pillow + python-dateutil + pytz.
-requirements = python3,kivy==2.3.1,kivymd==1.2.0,plyer==2.1.0,pyjnius,android,sqlite3,numpy,pandas,matplotlib,pillow,python-dateutil,pytz,tzdata,cycler,kiwisolver,pyparsing,fonttools,packaging
+requirements = python3,kivy,kivymd==1.2.0,plyer==2.1.0,pyjnius,android,sqlite3,setuptools,numpy,pandas,matplotlib,pillow,python-dateutil,pytz,tzdata,cycler,kiwisolver,pyparsing,fonttools,packaging
 
 # (str) Supported orientation (one of landscape, sensorLandscape, portrait, all)
 orientation = portrait
@@ -43,10 +43,10 @@ android.api = 34
 android.minapi = 24
 
 # (str) Android NDK version to use
-android.ndk = 25b
+android.ndk = 28c
 
 # (str) Android architectures to build for
-android.archs = arm64-v8a,armeabi-v7a
+android.archs = arm64-v8a
 
 # (bool) Enable AndroidX support (recommended for modern Kivy/KivyMD & notifications)
 android.enable_androidx = True
