@@ -24,7 +24,7 @@ version = 1.0.0
 # (list) Application requirements
 # Note: sqlite3 is included in Python standard library / p4a recipe.
 # Pandas & Matplotlib require numpy + pillow + python-dateutil + pytz.
-requirements = python3,kivy,kivymd==1.2.0,plyer==2.1.0,pyjnius,android,sqlite3,setuptools,numpy,pandas==2.3.3,matplotlib,pillow,python-dateutil,pytz,tzdata,cycler,kiwisolver,pyparsing,fonttools,packaging
+requirements = python3,kivy,kivymd==1.2.0,plyer==2.1.0,pyjnius,android,sqlite3,setuptools,numpy,pandas==v2.3.3,matplotlib,pillow,python-dateutil,pytz,tzdata,cycler,kiwisolver,pyparsing,fonttools,packaging
 
 # (str) Supported orientation (one of landscape, sensorLandscape, portrait, all)
 orientation = portrait
